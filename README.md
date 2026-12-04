@@ -1,60 +1,67 @@
 # TRIPLAN
 
-## Description
+## Project Overview
 
-TRIPLAN est une application web de planification et de recommandation de voyages intelligents et responsables.
-Elle permet aux utilisateurs de construire un voyage personnalisé en combinant :
+TRIPLAN is a web application for planning intelligent, personalized, and environmentally responsible trips.
 
-- des recommandations adaptées à leur profil
-- la planification d'activités et d'itinéraires optimisés
-- le calcul de l'empreinte carbone du voyage
+The application helps users create a complete travel plan by combining travel recommendations, activity and itinerary planning, budget estimation, accommodation selection, and carbon-footprint calculation.
 
-Application déployée à l'adresse suivante : http://172.31.253.128/
+TRIPLAN is designed to provide a simple, centralized experience: users select their profile and destination preferences, plan optimized activities, compare the estimated trip cost with their budget, and evaluate the environmental impact of their choices.
 
----
+## Main Features
 
-## Fonctionnalités
+### Travel Recommendations
+- Generate travel recommendations according to the selected user profile.
+- Explore available destinations and activities.
+- Start itinerary planning directly from a recommended destination.
 
-### Recommandation de voyages — Célia KOUFFI
-- Génération de recommandations de voyages en fonction du profil utilisateur
-- Visualisation des voyages recommandés via une interface dédiée
+### Activity and Itinerary Planning
+- Browse activities available for a destination.
+- Select activities and define a starting point.
+- Create a single-day or multi-day itinerary.
+- Generate an optimized route using a nearest-neighbor algorithm.
+- Display the itinerary on an interactive map.
+- Set the length of the stay and review a daily activity program.
+- Remove activities and recalculate the proposed itinerary.
 
-### Planification et itinéraires — Roumayssae EL KENZ
+### Trip Cost Management
+- Estimate the total cost of activities and accommodation.
+- View the cost breakdown by category.
+- Choose accommodation and compare nightly prices.
+- Remove selected activities and update the estimate immediately.
+- Compare the final estimated cost with the user's budget.
 
-**R2 — Planification des activités**
-- Visualiser son itinéraire sur une carte interactive
-- Renseigner sa durée de séjour
-- Obtenir un programme d'activités généré automatiquement via un algorithme du plus proche voisin
-- Consulter son planning quotidien d'activités (mono-jour et multi-jours)
-- Supprimer une activité de son planning
+### Carbon-Footprint Calculation
+- Calculate the carbon footprint of travel.
+- Estimate accommodation-related emissions.
+- Provide environmental information to help users make more responsible travel choices.
 
-**R3 — Gestion des coûts**
-- Consulter le coût total estimé de son voyage
-- Visualiser la répartition des coûts par catégorie (activités / hébergement)
-- Modifier un élément du voyage pour voir l'impact sur le coût
-- Comparer le coût estimé avec son budget initial
+## Project Architecture
 
-### Empreinte carbone — Khadija IDRISSI
-- Calcul de l'empreinte carbone pour les trajets, l'hébergement et les activités
+TRIPLAN is split into two main applications:
 
----
+- **Triplan-front**: React interface for profiles, recommendations, itineraries, maps, costs, and carbon calculations.
+- **Triplan-back**: Spring Boot REST API for users, profiles, recommendations, activities, itineraries, accommodation, and carbon-related data.
+- **PostgreSQL**: persistent database used by the backend.
 
-## Technologies
+The frontend communicates with the backend through Axios HTTP requests. Geographical information is displayed with Leaflet and React Leaflet.
 
-| Couche | Technologie |
-|--------|-------------|
-| Frontend | React |
-| Backend | Java Spring Boot |
-| Base de données | PostgreSQL |
-| CI/CD | Jenkins |
----
+## Technologies Used
 
-## Équipe
+| Area | Technologies |
+|---|---|
+| Frontend | React 18, React Router, Axios, Bootstrap |
+| Maps | Leaflet, React Leaflet |
+| Graphics and UI | React Konva, Konva |
+| Backend | Java 17, Spring Boot 2.7, Spring Web, Spring Data JPA |
+| Database | PostgreSQL, Hibernate |
+| Build tools | npm, Maven |
+| Testing | JUnit, Mockito |
 
-| Membre             | Responsabilité |
-|--------------------|---------------|
-| Celia KOUFFI       | Recommandation et analyse du profil utilisateur |
-| Roumayssae EL KENZ | Planification, itinéraires et coûts |
-| Khadija IDRISSI    | Calcul de l'empreinte carbone |
+## Contributors
 
----
+| Contributor | Contribution |
+|---|---|
+| Celia KOUFFI | Travel recommendations and user-profile features |
+| Roumayssae EL KENZ | Activity planning, itineraries, accommodation, and trip-cost features |
+| Khadija IDRISSI | Carbon-footprint calculations and environmental-impact features |
